@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매너집 추천템</title>
+<meta name="description" content="직장인 책상·사무실·경조사에 필요한 것만 골랐어요">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F4F2EA;--ink:#141819;--hl:#A8DDC9;--deep:#2F8F71;--sub:#5d6462;--line:#cfd0c8;--card:#FBFAF6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center}
+.badge{width:64px;height:64px;border-radius:50%;background:var(--hl);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:800;letter-spacing:1px;font-size:15px}
+h1{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.intro{color:var(--sub);font-size:14px;margin-top:6px}
+.notice{margin:18px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--sub);background:var(--card);text-align:left}
+.blog{display:block;margin-top:12px;padding:13px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
+.find{display:flex;gap:8px;margin:22px 0 10px}
+.find input{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
+.find button{padding:0 16px;border:0;border-radius:10px;background:var(--deep);color:#fff;font-weight:700;font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink)}
+.chip span{margin-left:5px;color:var(--sub);font-size:12px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on span{color:var(--hl)}
+.cat{margin-top:26px}
+h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 88%,transparent 88%)}
+.item{display:flex;gap:12px;padding:14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;scroll-margin-top:16px}
+.item.flash{outline:3px solid var(--hl)}
+.no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--hl);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.body{flex:1;min-width:0}
+h3{font-size:15.5px;font-weight:700;line-height:1.4}
+.body p{font-size:13.5px;color:var(--sub);margin-top:3px}
+.post{display:inline-block;margin-top:5px;font-size:12.5px;color:var(--deep);text-decoration:none;font-weight:600}
+.btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;text-align:center;padding:9px 10px;border-radius:9px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700}
+.btn.main{background:var(--ink);color:var(--bg)}
+.empty{margin-top:30px;text-align:center;color:var(--sub);font-size:14px}
+footer{margin-top:34px;text-align:center;color:var(--sub);font-size:11.5px}
+</style></head>
+<body><div class="wrap">
+<header>
+<div class="badge">MNZ</div>
+<h1>매너집 추천템</h1>
+<p class="intro">직장인 책상·사무실·경조사에 필요한 것만 골랐어요</p>
+<p class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 네이버 쇼핑커넥트 링크도 판매가 일어나면 수수료를 받습니다.</p>
+<a class="blog" href="https://blog.naver.com/whyandhownote" target="_blank" rel="noopener">매너집 블로그 가기</a>
+</header>
+<form class="find" onsubmit="return go()"><input id="q" inputmode="numeric" placeholder="글에서 본 번호 (예: 12)"><button>찾기</button></form>
+<div class="chips"><button class="chip on" data-cat="">전체<span>0</span></button></div>
+<main><p class="empty">상품을 고르고 있어요. 곧 채워집니다.</p></main>
+<footer>매너집 기준</footer>
+</div>
+<script>
+function go(){var n=(document.getElementById('q').value||'').replace(/[^0-9]/g,'');var el=n&&document.getElementById('n'+n);
+if(!el){alert(n?n+'번 상품이 없어요.':'번호를 넣어 주세요.');return false}show('');el.scrollIntoView({behavior:'smooth'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1800);return false}
+function show(c){document.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.cat===c)});
+document.querySelectorAll('.cat').forEach(function(s){s.style.display=(!c||s.dataset.cat===c)?'':'none'})}
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){show(b.dataset.cat)}});
+if(/^#n\d+$/.test(location.hash)){var t=document.querySelector(location.hash);if(t)t.classList.add('flash')}
+</script>
+</body></html>
